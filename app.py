@@ -34,3 +34,13 @@ if option == "Logistic Regression":
 
     if st.button("Predict Disease"):
         st.warning("Frontend created. Connect all required features for complete prediction.")
+if option == "KNN":
+    st.header("Heart Disease Prediction (KNN)")
+
+    age = st.number_input("Age", min_value=1, value=50, key="knn_age")
+    restingbp = st.number_input("Resting BP", min_value=50, value=120, key="knn_bp")
+    cholesterol = st.number_input("Cholesterol", min_value=50, value=200, key="knn_chol")
+    maxhr = st.number_input("Max Heart Rate", min_value=50, value=150, key="knn_hr")
+
+    if st.button("Predict using KNN"):
+        st.warning("Frontend created. Connect all required features for complete prediction.")
