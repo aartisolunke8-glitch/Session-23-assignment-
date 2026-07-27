@@ -24,3 +24,13 @@ if option == "Linear Regression":
 
     if st.button("Predict House Price"):
         st.warning("Frontend created. Connect all input features for complete prediction.")
+if option == "Logistic Regression":
+    st.header("Heart Disease Prediction (Logistic Regression)")
+
+    age = st.number_input("Age", min_value=1, value=50)
+    restingbp = st.number_input("Resting BP", min_value=50, value=120)
+    cholesterol = st.number_input("Cholesterol", min_value=50, value=200)
+    maxhr = st.number_input("Max Heart Rate", min_value=50, value=150)
+
+    if st.button("Predict Disease"):
+        st.warning("Frontend created. Connect all required features for complete prediction.")
