@@ -44,3 +44,13 @@ if option == "KNN":
 
     if st.button("Predict using KNN"):
         st.warning("Frontend created. Connect all required features for complete prediction.")
+if option == "Naive Bayes":
+    st.header("Heart Disease Prediction (Naive Bayes)")
+
+    age = st.number_input("Age", min_value=1, value=50, key="nb_age")
+    restingbp = st.number_input("Resting BP", min_value=50, value=120, key="nb_bp")
+    cholesterol = st.number_input("Cholesterol", min_value=50, value=200, key="nb_chol")
+    maxhr = st.number_input("Max Heart Rate", min_value=50, value=150, key="nb_hr")
+
+    if st.button("Predict using Naive Bayes"):
+        st.warning("Frontend created. Connect all required features for complete prediction.")
