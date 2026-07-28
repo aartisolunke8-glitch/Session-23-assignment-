@@ -1,5 +1,6 @@
 import streamlit as st
 import joblib
+import pandas as pd
 
 st.set_page_config(page_title="Session 23 AIML Models")
 st.title("Session 23 AIML Models")
@@ -36,9 +37,12 @@ if option == "Linear Regression":
     sqft_lot15 = st.number_input("Sqft Lot15", 1000, 100000, 5000)
 
     if st.button("Predict House Price"):
-        input_data = [[bedrooms, bathrooms, sqft_living, sqft_lot, floors, waterfront,
+        input_data = pd.DataFrame([[bedrooms, bathrooms, sqft_living, sqft_lot, floors, waterfront,
                        view, condition, grade, sqft_above, sqft_basement, yr_built,
-                       yr_renovated, zipcode, lat, long, sqft_living15, sqft_lot15]]
+                       yr_renovated, zipcode, lat, long, sqft_living15, sqft_lot15]],
+                       columns=['bedrooms', 'bathrooms', 'sqft_living', 'sqft_lot', 'floors', 'waterfront',
+                       'view', 'condition', 'grade', 'sqft_above', 'sqft_basement', 'yr_built',
+                       'yr_renovated', 'zipcode', 'lat', 'long', 'sqft_living15', 'sqft_lot15'])
         prediction = linear_model.predict(input_data)
         st.success(f"Predicted House Price = ${round(prediction[0], 2)}")
 
@@ -61,13 +65,26 @@ else:
     slope = st.selectbox("ST_Slope", ["Up", "Flat", "Down"])
 
     if st.button("Predict Disease"):
-        sex_m = 1 if sex == "M" else 0
-        cp_ata, cp_nap, cp_ta, cp_asympt = [1 if cp==x else 0 for x in ["ATA","NAP","TA","ASY"]]
-        ecg_normal, ecg_st = [1 if ecg==x else 0 for x in ["Normal","ST"]]
-        exercise = 1 if exercise == "Y" else 0
-        slope_up, slope_flat, slope_down = [1 if slope==x else 0 for x in ["Up","Flat","Down"]]
-        input_data = [[age, restingbp, cholesterol, fastingbs, maxhr, oldpeak, sex_m,
-                       cp_ata, cp_nap, cp_ta, cp_asympt,
-                       ecg_normal, ecg_st, exercise, slope_flat, slope_up, slope_down]]
+        sex_M = 1 if sex == "M" else 0
+        cp_ATA = 1 if cp == "ATA" else 0
+        cp_NAP = 1 if cp == "NAP" else 0
+        cp_TA = 1 if cp == "TA" else 0
+        cp_ASY = 1 if cp == "ASY" else 0
+        ecg_Normal = 1 if ecg == "Normal" else 0
+        ecg_ST = 1 if ecg == "ST" else 0
+        ecg_LVH = 1 if ecg == "LVH" else 0
+        exercise_Y = 1 if exercise == "Y" else 0
+        slope_Up = 1 if slope == "Up" else 0
+        slope_Flat = 1 if slope == "Flat" else 0
+        slope_Down = 1 if slope == "Down" else 0
+
+        input_data = pd.DataFrame([[age, restingbp, cholesterol, fastingbs, maxhr, oldpeak, sex_M,
+                       cp_ATA, cp_NAP, cp_TA, cp_ASY,
+                       ecg_Normal, ecg_ST, ecg_LVH, exercise_Y, slope_Flat, slope_Up, slope_Down]],
+                       columns=['Age','RestingBP','Cholesterol','FastingBS','MaxHR','Oldpeak','Sex_M',
+                       'ChestPainType_ATA','ChestPainType_NAP','ChestPainType_TA','ChestPainType_ASY',
+                       'RestingECG_Normal','RestingECG_ST','RestingECG_LVH','ExerciseAngina_Y',
+                       'ST_Slope_Flat','ST_Slope_Up','ST_Slope_Down'])
+        
         pred = model.predict(input_data)[0]
         st.success("Result: No Disease" if pred==0 else "Result: Disease Detected")
