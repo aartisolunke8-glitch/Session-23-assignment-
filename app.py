@@ -33,7 +33,28 @@ if option == "Logistic Regression":
     maxhr = st.number_input("Max Heart Rate", min_value=50, value=150)
 
     if st.button("Predict Disease"):
-        st.warning("Frontend created. Connect all required features for complete prediction.")
+
+    input_data = [[
+        age,
+        restingbp,
+        cholesterol,
+        0,
+        maxhr,
+        0.0,
+        1,
+        1,0,0,
+        1,0,
+        0,
+        0,1
+    ]]
+
+    prediction = logistic_model.predict(input_data)
+
+    if prediction[0] == 1:
+        st.error("Heart Disease Detected")
+    else:
+        st.success("No Heart Disease")
+    
 if option == "KNN":
     st.header("Heart Disease Prediction (KNN)")
 
