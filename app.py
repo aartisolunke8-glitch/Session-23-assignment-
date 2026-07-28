@@ -66,3 +66,43 @@ if option == "Linear Regression":
         prediction = linear_model.predict(input_data)
 
         st.success("Predicted House Price = $" + str(round(prediction[0], 2)))
+        
+# ---------------- Logistic Regression ----------------
+
+if option == "Logistic Regression":
+
+    st.header("Heart Disease Prediction (Logistic Regression)")
+
+    age = st.number_input("Age", min_value=1, key="log_age")
+    restingbp = st.number_input("Resting BP", min_value=50, key="log_bp")
+    cholesterol = st.number_input("Cholesterol", min_value=50, key="log_chol")
+    fastingbs = st.selectbox("Fasting Blood Sugar", [0, 1], key="log_fbs")
+    maxhr = st.number_input("Max Heart Rate", min_value=50, key="log_hr")
+    oldpeak = st.number_input("Oldpeak", value=0.0, key="log_old")
+
+    sex_m = st.selectbox("Sex (Male=1, Female=0)", [0, 1], key="log_sex")
+    cp_ata = st.selectbox("Chest Pain ATA", [0, 1], key="log_ata")
+    cp_nap = st.selectbox("Chest Pain NAP", [0, 1], key="log_nap")
+    cp_ta = st.selectbox("Chest Pain TA", [0, 1], key="log_ta")
+    ecg_normal = st.selectbox("Resting ECG Normal", [0, 1], key="log_ecg")
+    ecg_st = st.selectbox("Resting ECG ST", [0, 1], key="log_ecgst")
+    exercise = st.selectbox("Exercise Angina", [0, 1], key="log_ex")
+    slope_flat = st.selectbox("ST Slope Flat", [0, 1], key="log_flat")
+    slope_up = st.selectbox("ST Slope Up", [0, 1], key="log_up")
+
+    if st.button("Predict Disease"):
+
+        input_data = [[
+            age, restingbp, cholesterol, fastingbs,
+            maxhr, oldpeak, sex_m,
+            cp_ata, cp_nap, cp_ta,
+            ecg_normal, ecg_st,
+            exercise, slope_flat, slope_up
+        ]]
+
+        prediction = logistic_model.predict(input_data)
+
+        if prediction[0] == 1:
+            st.error("Heart Disease Detected")
+        else:
+            st.success("No Heart Disease")
