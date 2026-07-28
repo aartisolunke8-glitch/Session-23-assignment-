@@ -62,9 +62,29 @@ if option == "KNN":
     restingbp = st.number_input("Resting BP", min_value=50, value=120, key="knn_bp")
     cholesterol = st.number_input("Cholesterol", min_value=50, value=200, key="knn_chol")
     maxhr = st.number_input("Max Heart Rate", min_value=50, value=150, key="knn_hr")
+if st.button("Predict using KNN"):
 
-    if st.button("Predict using KNN"):
-        st.warning("Frontend created. Connect all required features for complete prediction.")
+    input_data = [[
+        age,
+        restingbp,
+        cholesterol,
+        0,
+        maxhr,
+        0.0,
+        1,
+        1,0,0,
+        1,0,
+        0,
+        0,1
+    ]]
+
+    prediction = knn_model.predict(input_data)
+
+    if prediction[0] == 1:
+        st.error("Heart Disease Detected")
+    else:
+        st.success("No Heart Disease")
+    
 if option == "Naive Bayes":
     st.header("Heart Disease Prediction (Naive Bayes)")
 
