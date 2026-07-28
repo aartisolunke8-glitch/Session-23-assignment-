@@ -22,8 +22,32 @@ if option == "Linear Regression":
     bathrooms = st.number_input("Bathrooms", min_value=1.0, value=2.0)
     sqft_living = st.number_input("Sqft Living", min_value=100, value=1500)
 
-    if st.button("Predict House Price"):
-        st.warning("Frontend created. Connect all input features for complete prediction.")
+    if st.button("Predict Price"):
+
+    input_data = [[
+        bedrooms,
+        bathrooms,
+        sqft_living,
+        sqft_lot,
+        floors,
+        waterfront,
+        view,
+        condition,
+        grade,
+        sqft_above,
+        sqft_basement,
+        yr_built,
+        yr_renovated,
+        zipcode,
+        lat,
+        long,
+        sqft_living15,
+        sqft_lot15
+    ]]
+
+    prediction = linear_model.predict(input_data)
+
+    st.success("Predicted House Price = $" + str(round(prediction[0], 2)))
 if option == "Logistic Regression":
     st.header("Heart Disease Prediction (Logistic Regression)")
 
