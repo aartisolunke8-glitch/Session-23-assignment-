@@ -92,6 +92,26 @@ if option == "Naive Bayes":
     restingbp = st.number_input("Resting BP", min_value=50, value=120, key="nb_bp")
     cholesterol = st.number_input("Cholesterol", min_value=50, value=200, key="nb_chol")
     maxhr = st.number_input("Max Heart Rate", min_value=50, value=150, key="nb_hr")
+if st.button("Predict using Naive Bayes"):
 
-    if st.button("Predict using Naive Bayes"):
-        st.warning("Frontend created. Connect all required features for complete prediction.")
+    input_data = [[
+        age,
+        restingbp,
+        cholesterol,
+        0,
+        maxhr,
+        0.0,
+        1,
+        1,0,0,
+        1,0,
+        0,
+        0,1
+    ]]
+
+    prediction = naive_model.predict(input_data)
+
+    if prediction[0] == 1:
+        st.error("Heart Disease Detected")
+    else:
+        st.success("No Heart Disease")
+    
