@@ -140,3 +140,42 @@ if option == "KNN":
         ]]
 
         prediction = knn_model.predict(input_data)            
+# ---------------- Naive Bayes ----------------
+
+if option == "Naive Bayes":
+
+    st.header("Heart Disease Prediction (Naive Bayes)")
+
+    age = st.number_input("Age", min_value=1, key="nb_age")
+    restingbp = st.number_input("Resting BP", min_value=50, key="nb_bp")
+    cholesterol = st.number_input("Cholesterol", min_value=50, key="nb_chol")
+    fastingbs = st.selectbox("Fasting Blood Sugar", [0, 1], key="nb_fbs")
+    maxhr = st.number_input("Max Heart Rate", min_value=50, key="nb_hr")
+    oldpeak = st.number_input("Oldpeak", value=0.0, key="nb_old")
+
+    sex_m = st.selectbox("Sex (Male=1, Female=0)", [0, 1], key="nb_sex")
+    cp_ata = st.selectbox("Chest Pain ATA", [0, 1], key="nb_ata")
+    cp_nap = st.selectbox("Chest Pain NAP", [0, 1], key="nb_nap")
+    cp_ta = st.selectbox("Chest Pain TA", [0, 1], key="nb_ta")
+    ecg_normal = st.selectbox("Resting ECG Normal", [0, 1], key="nb_ecg")
+    ecg_st = st.selectbox("Resting ECG ST", [0, 1], key="nb_ecgst")
+    exercise = st.selectbox("Exercise Angina", [0, 1], key="nb_ex")
+    slope_flat = st.selectbox("ST Slope Flat", [0, 1], key="nb_flat")
+    slope_up = st.selectbox("ST Slope Up", [0, 1], key="nb_up")
+
+    if st.button("Predict using Naive Bayes"):
+
+        input_data = [[
+            age, restingbp, cholesterol, fastingbs,
+            maxhr, oldpeak, sex_m,
+            cp_ata, cp_nap, cp_ta,
+            ecg_normal, ecg_st,
+            exercise, slope_flat, slope_up
+        ]]
+
+        prediction = naive_model.predict(input_data)
+
+        if prediction[0] == 1:
+            st.error("Heart Disease Detected")
+        else:
+            st.success("No Heart Disease")        
