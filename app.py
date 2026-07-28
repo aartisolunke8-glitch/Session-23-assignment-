@@ -82,24 +82,27 @@ if option == "Logistic Regression":
     oldpeak = st.number_input("Oldpeak", value=0.0, key="log_old")
 
     sex_m = st.selectbox("Sex (Male=1, Female=0)", [0, 1], key="log_sex")
-    cp_ata = st.selectbox("Chest Pain ATA", [0, 1], key="log_ata")
-    cp_nap = st.selectbox("Chest Pain NAP", [0, 1], key="log_nap")
-    cp_ta = st.selectbox("Chest Pain TA", [0, 1], key="log_ta")
+    cp = st.selectbox("Chest Pain Type", ["ATA", "NAP", "TA", "ASY"], key="log_cp")
+    slope = st.selectbox("ST Slope", ["Flat", "Up", "Down"], key="log_slope")
+    cp_ata = 1 if cp == "ATA" else 0
+    cp_nap = 1 if cp == "NAP" else 0
+    cp_ta = 1 if cp == "TA" else 0
+    cp_asympt = 1 if cp == "ASY" else 0
+    slope_flat = 1 if slope == "Flat" else 0
+    slope_up = 1 if slope == "Up" else 0
+    slope_down = 1 if slope == "Down" else 0
     ecg_normal = st.selectbox("Resting ECG Normal", [0, 1], key="log_ecg")
     ecg_st = st.selectbox("Resting ECG ST", [0, 1], key="log_ecgst")
     exercise = st.selectbox("Exercise Angina", [0, 1], key="log_ex")
-    slope_flat = st.selectbox("ST Slope Flat", [0, 1], key="log_flat")
-    slope_up = st.selectbox("ST Slope Up", [0, 1], key="log_up")
-
+    st.caption("Note: For Chest Pain select only 1 type as 1. Rest 3 as 0. Same for ST Slope.")   
     if st.button("Predict Disease"):
-
         input_data = [[
-            age, restingbp, cholesterol, fastingbs,
-            maxhr, oldpeak, sex_m,
-            cp_ata, cp_nap, cp_ta,
-            ecg_normal, ecg_st,
-            exercise, slope_flat, slope_up
-        ]]
+    age, restingbp, cholesterol, fastingbs,
+    maxhr, oldpeak, sex_m,
+    cp_ata, cp_nap, cp_ta, cp_asympt,  
+    ecg_normal, ecg_st,
+    exercise, slope_flat, slope_up, slope_down  
+]]
 
         prediction = logistic_model.predict(input_data)
 
