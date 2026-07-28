@@ -63,9 +63,11 @@ if option == "Linear Regression":
             sqft_lot15
         ]]
 
-        prediction = linear_model.predict(input_data)
-
-        st.success("Predicted House Price = $" + str(round(prediction[0], 2)))
+    try:
+    prediction = linear_model.predict(input_data)
+    st.success("Predicted House Price = $" + str(round(prediction[0], 2)))
+except Exception as e:
+    st.error(str(e))
         
 # ---------------- Logistic Regression ----------------
 
