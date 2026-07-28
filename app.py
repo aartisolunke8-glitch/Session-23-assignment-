@@ -106,3 +106,37 @@ if option == "Logistic Regression":
             st.error("Heart Disease Detected")
         else:
             st.success("No Heart Disease")
+# ---------------- KNN ----------------
+
+if option == "KNN":
+
+    st.header("Heart Disease Prediction (KNN)")
+
+    age = st.number_input("Age", min_value=1, key="knn_age")
+    restingbp = st.number_input("Resting BP", min_value=50, key="knn_bp")
+    cholesterol = st.number_input("Cholesterol", min_value=50, key="knn_chol")
+    fastingbs = st.selectbox("Fasting Blood Sugar", [0, 1], key="knn_fbs")
+    maxhr = st.number_input("Max Heart Rate", min_value=50, key="knn_hr")
+    oldpeak = st.number_input("Oldpeak", value=0.0, key="knn_old")
+
+    sex_m = st.selectbox("Sex (Male=1, Female=0)", [0, 1], key="knn_sex")
+    cp_ata = st.selectbox("Chest Pain ATA", [0, 1], key="knn_ata")
+    cp_nap = st.selectbox("Chest Pain NAP", [0, 1], key="knn_nap")
+    cp_ta = st.selectbox("Chest Pain TA", [0, 1], key="knn_ta")
+    ecg_normal = st.selectbox("Resting ECG Normal", [0, 1], key="knn_ecg")
+    ecg_st = st.selectbox("Resting ECG ST", [0, 1], key="knn_ecgst")
+    exercise = st.selectbox("Exercise Angina", [0, 1], key="knn_ex")
+    slope_flat = st.selectbox("ST Slope Flat", [0, 1], key="knn_flat")
+    slope_up = st.selectbox("ST Slope Up", [0, 1], key="knn_up")
+
+    if st.button("Predict using KNN"):
+
+        input_data = [[
+            age, restingbp, cholesterol, fastingbs,
+            maxhr, oldpeak, sex_m,
+            cp_ata, cp_nap, cp_ta,
+            ecg_normal, ecg_st,
+            exercise, slope_flat, slope_up
+        ]]
+
+        prediction = knn_model.predict(input_data)            
